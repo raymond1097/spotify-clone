@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+</head>
+
+  <link rel="stylesheet" href="style.css">
+  <title>Spotify - Clone</title>
+</head>
+<body>
+  <div class="container">
+    <div class="spotify-header">
+      <div class="spotify-header-left-section">
+        <div class="carousel-nav">
+          <div class="dots">
+            <a href="#">
+              <!-- Ellipsis SVG -->
+              <svg viewBox="0 0 24 24">
+                <circle cx="5" cy="12" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="19" cy="12" r="2" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="next-btn">
+            <a href="#">
+              <!-- Chevron Left SVG -->
+              <svg viewBox="0 0 24 24">
+                <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+              </svg>
+            </a>
+            <a href="#">
+              <!-- Chevron Right SVG -->
+              <svg viewBox="0 0 24 24">
+                <path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="spotify-header-middle-section">
+        <div class="home-btn">
+          <a href=""><i class="fa-solid fa-house"></i></a>
+        </div>
+
+        <div class="search-container">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input class="search-input" type="text" placeholder="What do you want to play?">
+          <div class="line">
+            <i class="fa-solid fa-browser"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="spotify-header-right-section">
+        <i class="fa-regular fa-bell"></i>
+        <i class="fa-solid fa-user-group"></i>
+        <div class="profile"><i class="fa-solid fa-user"></i></div>
+      </div>
+    </div>
+
+    <div class="hero-section">
+      <div class="sidebar-section">
+        <div class="content-section">
+          <div class="title-section">
+            <p class="library-title">Your Library</p>
+            <div class="create">
+              <i class="fa-solid fa-plus"></i>
+              <button class="create-btn"> Create</button>
+              <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+            </div>
+          </div>
+
+          <div class="button">
+            <button class="options-btn" data-type="all">All</button>
+            <button class="options-btn" data-type="playlists">Playlists</button>
+            <button class="options-btn" data-type="podcasts">Podcasts</button>
+            <button class="options-btn" data-type="albums">Albums</button>
+            <button class="options-btn" data-type="artists">Artists</button>
+          </div>
+
+          <div class="search-header">
+            <div class="search-contain" id="searchContainer">
+              <i class="fa fa-search search-icon" id="searchIcon"></i>
+              <input type="text" class="search-input-box" id="searchInput" placeholder="Search in Your Library">
+            </div>
+            <div class="recents">
+              <span>Recents</span>
+              <i class="fa fa-list"></i>
+            </div>
+          </div>
+
+            <div class="artist-list js-artist-list" id="artistList"></div>
+            <div class="content-shadow" id="contentShadow"></div>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="all-page">
+          <div class="filter-bar">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Music</button>
+            <button class="filter-btn">Podcasts</button>
+          </div>
+
+          <div class="grid-container js-grid-container"></div>
+
+          <section class="carousel-section">
+            <div class="swiper spotify-carousel">
+              <div class="recent-bar">
+                <p class="title">Recently Played</p>
+                <p><a href="#">Show all</a></p>
+              </div>
+
+              <div class="swiper-wrapper js-recently-played"></div>
+
+              <div class="swiper-button-prev"></div>
+              <div class="swiper-button-next"></div>
+            </div>
+          </section>
+
+          <section class="carousel-section">
+            <div class="swiper spotify-carousel">
+              <div class="recent-bar">
+                <p class="title">New releases for you</p>
+                <p><a href="#">Show all</a></p>
+              </div>
+
+              <div class="swiper-wrapper js-new-releases"></div>
+
+              <div class="swiper-button-prev"></div>
+              <div class="swiper-button-next"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="playing-bar">
+        <div class="playing-left">
+          <img src="images/lungu.jpeg" alt="Album-art" class="album-art">
+          <div class="track-info">
+            <div class="track-title">Start</div>
+            <div class="track-artist">Asake</div>
+          </div>
+        </div>
+
+        <div class="playing-center">
+          <div class="controls">
+            <button class="shuffle"><i class="fa-solid fa-shuffle"></i></button>
+            <button class="prev"><i class="fa-solid fa-backward-step"></i></button>
+            <button class="play"><i class="fa-solid fa-circle-play"></i></button>
+            <button class="next"><i class="fa-solid fa-forward-step"></i></button>
+            <button class="repeat"><i class="fa-solid fa-repeat"></i></button>
+          </div>
+          <div class="progress-container">
+            <span class="current-time">0:00</span>
+            <input type="range" class="progress-bar" value="0" max="100">
+            <span class="duration">3:45</span>
+          </div>
+        </div>
+
+        <div class="playing-right">
+          <button class="mute"><i class="fa-light fa-volume"></i></button>
+          <input type="range" class="volume" min="0" max="1" step="0.01" value="1">
+        </div>
+
+        <audio id="audio" src="audio/Asake_-_Start.mp3"></audio>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</body>
+</html>
